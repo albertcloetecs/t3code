@@ -26,6 +26,11 @@ is on and an agent finishes a turn, the `Voice:` section of its final reply is r
 Messages from the middle of a turn and thread history are never read. Most of the logic is in
 `apps/web/src/components/chat/useAutoReadReplies.ts`, with tests beside it.
 
+## Starter instructions for the voice project
+
+`voice/orchestrator-AGENTS.md` is a starting point for the voice orchestrator project's own
+instructions: it asks the agent to end each reply with a short `Voice:` paragraph.
+
 ## Planned next
 
 - Try it on real hardware alongside other work, and check how much CPU the local voice uses.
