@@ -24846,6 +24846,8 @@
   "95392c8b9041ca83": "Domyślny głos",
   "b971c34c2a6001c1": "Szybkość",
   "b406fdff78ca6204": "Szybkość odtwarzania.",
+  "36b240242c61fea0": "Czytaj odpowiedzi automatycznie",
+  "1ddb7652aee8c21d": "Gdy agent zakończy turę, czytaj na głos część odpowiedzi po wierszu „Voice:”. Odpowiedzi bez takiego wiersza nie są czytane.",
   "06159fe223ae0433": "Pomijaj bloki kodu",
   "8e581086faee8a75": "Czytaj tekst i identyfikatory w treści bez odczytywania bloków kodu.",
   "a7ed9f047a895afc": "Pomijaj bloki kodu podczas czytania",

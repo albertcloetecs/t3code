@@ -935,6 +935,17 @@ export function ReadAloudSettingsSection() {
             />
           )}
           <SettingsRow
+            title={gt`Read replies automatically`}
+            description={gt`When the agent finishes its turn, read aloud the part of its reply after a “Voice:” line. Replies without one stay silent.`}
+            control={
+              <Switch
+                aria-label={gt`Read replies automatically`}
+                checked={settings.autoRead}
+                onCheckedChange={(autoRead) => change({ autoRead })}
+              />
+            }
+          />
+          <SettingsRow
             title={gt`Skip code blocks`}
             description={gt`Read the prose and inline identifiers without narrating fenced code blocks.`}
             control={

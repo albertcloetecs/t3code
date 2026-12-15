@@ -23209,6 +23209,8 @@
   "95392c8b9041ca83": "Voz padrão",
   "b971c34c2a6001c1": "Velocidade",
   "b406fdff78ca6204": "Velocidade de reprodução.",
+  "36b240242c61fea0": "Ler respostas automaticamente",
+  "1ddb7652aee8c21d": "Quando o agente termina o turno, lê em voz alta a parte da resposta depois de uma linha “Voice:”. Respostas sem essa linha ficam em silêncio.",
   "06159fe223ae0433": "Pular blocos de código",
   "8e581086faee8a75": "Lê o texto e os identificadores em linha sem narrar os blocos de código.",
   "a7ed9f047a895afc": "Pular blocos de código ao ler",
