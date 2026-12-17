@@ -6,6 +6,7 @@ import {
   readAloudTapAtShown,
   readAloudBlockFrom,
   readAloudSpeech,
+  voiceSection,
   readAloudText,
   readAloudSentenceStart,
   splitReadAloudSpans,
@@ -452,4 +453,17 @@ it("picks speech up from the start of a word's sentence, unless that runs too lo
     expect(readAloudSentenceStart(spoken, spoken.indexOf(word))).toBe(spoken.indexOf(sentence));
   const long = `${"word ".repeat(100)}end`;
   expect(readAloudSentenceStart(long, long.indexOf("end"))).toBe(long.indexOf("end"));
+});
+
+it("voiceSection speaks only what follows the last Voice line", () => {
+  const reply = "## Results\n\n| a | b |\n\n**Voice:** All three tests pass.\nShipping next.";
+  expect(voiceSection(reply)).toBe("All three tests pass.\nShipping next.");
+  expect(voiceSection("voice: draft\n\nVoice: final")).toBe("final");
+  expect(voiceSection("__Voice:__ done")).toBe("done");
+});
+
+it("voiceSection stays silent for replies without one", () => {
+  expect(voiceSection("The voice: model is fine.")).toBeNull();
+  expect(voiceSection("Plain reply.")).toBeNull();
+  expect(voiceSection("Voice:   ")).toBeNull();
 });

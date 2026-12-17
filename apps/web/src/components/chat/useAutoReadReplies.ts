@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import { useGT } from "gt-react";
 import type { RunId } from "@t3tools/contracts";
 
+import { voiceSection } from "@t3tools/shared/read-aloud";
+
 import { useClientSettings } from "../../hooks/useSettings";
 import type { TimelineEntry } from "../../session-logic";
 import { readAloudController } from "../../speech/readAloud";
@@ -28,22 +30,6 @@ export function finalReplyOfRun(
     return { id: message.id, text: message.text };
   }
   return null;
-}
-
-// A line that opens with `Voice:`, bold or not, such as `**Voice:** All three tests pass.`
-const VOICE_MARKER = /^[ \t]*(?:\*\*|__)?voice:(?:\*\*|__)?[ \t]*/gim;
-
-/**
- * The part of a reply written to be heard: everything after its last `Voice:` line, or null when
- * the reply has none. Only agents told to write one are read, so auto-read can stay on while
- * every other project's replies stay silent.
- */
-export function voiceSection(markdown: string): string | null {
-  let start = -1;
-  for (const match of markdown.matchAll(VOICE_MARKER)) start = match.index + match[0].length;
-  if (start === -1) return null;
-  const spoken = markdown.slice(start).trim();
-  return spoken || null;
 }
 
 /**

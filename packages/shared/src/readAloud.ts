@@ -800,3 +800,19 @@ export function smoothReadAloudLevel(previous: number, target: number) {
     (previous - target) * (target > previous ? READ_ALOUD_LEVEL_ATTACK : READ_ALOUD_LEVEL_RELEASE)
   );
 }
+
+// A line that opens with `Voice:`, bold or not, such as `**Voice:** All three tests pass.`
+const VOICE_MARKER = /^[ \t]*(?:\*\*|__)?voice:(?:\*\*|__)?[ \t]*/gim;
+
+/**
+ * The part of a reply written to be heard: everything after its last `Voice:` line, or null when
+ * the reply has none. Only agents told to write one are read, so auto-read can stay on while
+ * every other project's replies stay silent.
+ */
+export function voiceSection(markdown: string): string | null {
+  let start = -1;
+  for (const match of markdown.matchAll(VOICE_MARKER)) start = match.index + match[0].length;
+  if (start === -1) return null;
+  const spoken = markdown.slice(start).trim();
+  return spoken || null;
+}

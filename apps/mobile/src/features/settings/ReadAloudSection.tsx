@@ -308,6 +308,11 @@ export function ReadAloudSection() {
               onValueChange={(backgroundPlayback) => change({ backgroundPlayback })}
             />
             <ListToggleRow
+              label={gt`Read replies automatically`}
+              value={settings.autoRead}
+              onValueChange={(autoRead) => change({ autoRead })}
+            />
+            <ListToggleRow
               label={gt`Skip code blocks`}
               value={settings.skipCodeBlocks}
               onValueChange={(skipCodeBlocks) => change({ skipCodeBlocks })}

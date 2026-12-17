@@ -2,7 +2,7 @@ import { MessageId, RunId } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { TimelineEntry } from "../../session-logic";
-import { finalReplyOfRun, voiceSection } from "./useAutoReadReplies";
+import { finalReplyOfRun } from "./useAutoReadReplies";
 
 const run = RunId.make("run-1");
 const otherRun = RunId.make("run-0");
@@ -41,23 +41,5 @@ describe("finalReplyOfRun", () => {
   it("ignores user messages and replies from other runs", () => {
     const entries = [message("old", { runId: otherRun }), message("question", { role: "user" })];
     expect(finalReplyOfRun(entries, run)).toBeNull();
-  });
-});
-
-describe("voiceSection", () => {
-  it("speaks only what follows the Voice line", () => {
-    const reply = "## Results\n\n| a | b |\n\n**Voice:** All three tests pass.\nShipping next.";
-    expect(voiceSection(reply)).toBe("All three tests pass.\nShipping next.");
-  });
-
-  it("uses the last Voice line and accepts plain or underscored markers", () => {
-    expect(voiceSection("voice: draft\n\nVoice: final")).toBe("final");
-    expect(voiceSection("__Voice:__ done")).toBe("done");
-  });
-
-  it("stays silent for replies without one", () => {
-    expect(voiceSection("The voice: model is fine.")).toBeNull();
-    expect(voiceSection("Plain reply.")).toBeNull();
-    expect(voiceSection("Voice:   ")).toBeNull();
   });
 });
