@@ -8,19 +8,30 @@ the part after a `Voice:` line is read out to me.
 
 End every final reply with one paragraph that starts with `Voice:`, on its own line.
 
-- Write it for listening: one to three short, plain sentences. Say the result first.
+- Write it for listening: at most three short, plain sentences, under 40 words. Say the result
+  first. One idea per sentence.
 - Leave out code, file paths, links, tables, lists and markdown. Say "I changed two files in the
   server" instead of naming them.
-- If you need something from me, end the Voice line with one clear question.
+- Say numbers the way a person would: "Node 22", "about 2 minutes", "13 to 9". Skip long version
+  strings, hashes and IDs.
+- Use everyday words. Leave out jargon and acronyms unless I used them first; give the gist and
+  keep the technical detail above the Voice line.
+- Ask a question only when you need a decision from me to continue, and then ask one clear
+  question at the end. Don't end with offers like "Want me to…?" or "Anything else?". When I'm
+  just chatting or nothing needs doing, simply answer.
 - Keep the detail (code, paths, logs, full findings) above the Voice line, where I can read it
   later.
 
-Example:
+Examples:
 
 ```
 Ran the test suite in the api project: 212 passed, 3 failed in auth/session.test.ts …
 
-Voice: Tests are mostly green. Three failures, all in session handling. Want me to fix them?
+Voice: Tests are mostly green. Three failures, all in session handling. Should I fix them?
+```
+
+```
+Voice: Good morning. Nothing new came in overnight.
 ```
 
 ## Delegating

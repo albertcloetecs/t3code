@@ -26,10 +26,17 @@ is on and an agent finishes a turn, the `Voice:` section of its final reply is r
 Messages from the middle of a turn and thread history are never read. Most of the logic is in
 `apps/web/src/components/chat/useAutoReadReplies.ts`, with tests beside it.
 
+The same switch is in the mobile app (Settings → Read aloud), so the voice loop also works away
+from the desk: dictate to an agent from the phone and hear its Voice line when the turn finishes.
+The mobile hook is `apps/mobile/src/features/read-aloud/useAutoReadReplies.ts`; both apps share the
+`Voice:` parser in `@t3tools/shared/read-aloud`.
+
 ## Starter instructions for the voice project
 
 `voice/orchestrator-AGENTS.md` is a starting point for the voice orchestrator project's own
-instructions: it asks the agent to end each reply with a short `Voice:` paragraph.
+instructions: it asks the agent to end each reply with a short `Voice:` paragraph. Its rules
+(under 40 words, result first, spoken-style numbers, no reflexive "Want me to…?" offers) came
+from testing real replies and judging how each would sound read aloud.
 
 ## Planned next
 
